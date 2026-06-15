@@ -1,0 +1,145 @@
+basePath: /api
+definitions:
+  models.CreatePersonInput:
+    properties:
+      address:
+        type: string
+      birthDate:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+    required:
+    - birthDate
+    - firstName
+    - lastName
+    type: object
+  models.ErrorResponse:
+    properties:
+      error:
+        example: ข้อความ error
+        type: string
+    type: object
+  models.Person:
+    properties:
+      address:
+        type: string
+      age:
+        type: integer
+      birthDate:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: integer
+      lastName:
+        type: string
+    type: object
+  models.PersonListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.Person'
+        type: array
+      page:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API สำหรับระบบ Person Management (person-management.com)
+  title: Person Management API
+  version: "1.0"
+paths:
+  /persons:
+    get:
+      description: ดึงรายการแบบแบ่งหน้า เรียง id จากน้อยไปมาก
+      parameters:
+      - default: 1
+        description: หน้า
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: จำนวนต่อหน้า
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.PersonListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: ดึงรายการบุคคล
+      tags:
+      - persons
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ข้อมูลบุคคล
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreatePersonInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Person'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: เพิ่มข้อมูลบุคคล
+      tags:
+      - persons
+  /persons/{id}:
+    get:
+      parameters:
+      - description: Person ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Person'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: ดึงข้อมูลบุคคลตาม id
+      tags:
+      - persons
+swagger: "2.0"
