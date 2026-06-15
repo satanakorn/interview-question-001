@@ -1,0 +1,35 @@
+<div class="modal-backdrop" (click)="onCancel()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">IT 01-2</div>
+
+    <form [formGroup]="form" class="modal-body">
+      <div class="form-row">
+        <label>ชื่อ - สกุล</label>
+        <div class="name-fields">
+          <input type="text" formControlName="firstName" placeholder="ชื่อ" />
+          <input type="text" formControlName="lastName" placeholder="สกุล" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>วันเกิด</label>
+        <input type="date" formControlName="birthDate" (change)="onBirthDateChange()" />
+      </div>
+
+      <div class="form-row">
+        <label>อายุ</label>
+        <div class="age">{{ age !== null ? age + ' ปี' : 'xx ปี' }}</div>
+      </div>
+
+      <div class="form-row">
+        <label>ที่อยู่</label>
+        <textarea formControlName="address" rows="4"></textarea>
+      </div>
+    </form>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-save" (click)="onSave()">บันทึก</button>
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">ยกเลิก</button>
+    </div>
+  </div>
+</div>

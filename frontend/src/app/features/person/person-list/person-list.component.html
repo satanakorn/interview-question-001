@@ -1,0 +1,56 @@
+<div class="page">
+  <div class="site-title">Person Management <span class="domain">person-management.com</span></div>
+  <div class="page-header">IT 01-1</div>
+
+  <div class="toolbar">
+    <button type="button" class="btn btn-add" (click)="openAddModal()">ADD</button>
+  </div>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <table class="person-table">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>ชื่อ - สกุล</th>
+        <th>ที่อยู่</th>
+        <th>วันเกิด</th>
+        <th>อายุ</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let person of persons">
+        <td>{{ person.id }}</td>
+        <td>{{ person.firstName }} {{ person.lastName }}</td>
+        <td>{{ person.address }}</td>
+        <td>{{ person.birthDate | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ person.age }}</td>
+        <td>
+          <button type="button" class="btn btn-view" (click)="openViewModal(person)">View</button>
+        </td>
+      </tr>
+      <tr *ngIf="persons.length === 0">
+        <td colspan="6" class="empty">ยังไม่มีข้อมูล</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination" *ngIf="total > 0">
+    <button type="button" class="btn btn-page" (click)="previousPage()" [disabled]="page <= 1">ก่อนหน้า</button>
+    <span>หน้า {{ page }} / {{ totalPages }} (ทั้งหมด {{ total }})</span>
+    <button type="button" class="btn btn-page" (click)="nextPage()" [disabled]="page >= totalPages">ถัดไป</button>
+  </div>
+</div>
+
+<app-person-add-modal
+  *ngIf="showAddModal"
+  (save)="savePerson($event)"
+  (cancel)="closeAddModal()"
+></app-person-add-modal>
+
+<app-person-view-modal
+  *ngIf="showViewModal && selectedPerson"
+  [person]="selectedPerson"
+  (close)="closeViewModal()"
+></app-person-view-modal>

@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/gin-gonic/gin"
 	"person-management.com/person-management/models"
 	"person-management.com/person-management/services"
-	"github.com/gin-gonic/gin"
 )
 
 type PersonController struct {
@@ -17,7 +17,6 @@ type PersonController struct {
 func NewPersonController(personService *services.PersonService) *PersonController {
 	return &PersonController{personService: personService}
 }
-
 
 func (controller *PersonController) GetAll(context *gin.Context) {
 	page, err := strconv.Atoi(context.DefaultQuery("page", "1"))
@@ -41,7 +40,6 @@ func (controller *PersonController) GetAll(context *gin.Context) {
 	context.JSON(http.StatusOK, result)
 }
 
-
 func (controller *PersonController) GetByID(context *gin.Context) {
 	id, err := strconv.ParseUint(context.Param("id"), 10, 32)
 	if err != nil {
@@ -61,7 +59,6 @@ func (controller *PersonController) GetByID(context *gin.Context) {
 
 	context.JSON(http.StatusOK, person)
 }
-
 
 func (controller *PersonController) Create(context *gin.Context) {
 	var input models.CreatePersonInput

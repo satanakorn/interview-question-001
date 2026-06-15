@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "person-management",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "person_management",
+      "Username": "postgres",
+      "Password": "postgres",
+      "SSLMode": "prefer"
+    }
+  }
+}

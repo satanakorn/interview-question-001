@@ -4,9 +4,9 @@ import (
 	"errors"
 	"time"
 
+	"gorm.io/gorm"
 	"person-management.com/person-management/models"
 	"person-management.com/person-management/repositories"
-	"gorm.io/gorm"
 )
 
 type PersonService struct {

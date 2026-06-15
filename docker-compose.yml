@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: person-management-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: person_management
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: person-management-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@person-management.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_SERVER_JSON_FILE: /pgadmin-config/servers.json
+    ports:
+      - "5050:80"
+    volumes:
+      - ./pgadmin:/pgadmin-config
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
